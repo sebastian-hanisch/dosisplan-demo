@@ -72,7 +72,7 @@ def test_every_named_test_file_and_data_file_exists():
 
 
 def test_sources_are_cited_only_as_read():
-    assert "Romeijn u. a. (2003, 2006) sind nicht gelesen" in README and "genannt in" in README
+    assert "Romeijn u. a. (2003, 2006) sind nach Dritten zitiert" in README and "Nur Abstract" not in README and "nur Abstract" not in README + T.BOUNDARIES
     assert "Keine Neuheitsaussage gegenüber der Literatur" in README.replace("**Keine Neuheitsaussage gegenüber der Literatur.**", "Keine Neuheitsaussage gegenüber der Literatur")
     assert "Kosten der Nichtkonvexität" in README and "keine Größe dieser Demo" in README        # nur als ausdrücklich ausgeschlossene Größe
     assert "passt zu Craft" not in README and "passt zu Craft" not in T.BOUNDARIES

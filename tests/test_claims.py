@@ -210,7 +210,8 @@ def test_claim_cost_curve():
     cs = E.curve_summary()
     assert cs["n_curves"] == 30 and all(v == 0 for v in cs["viol"].values())
     has(f"{cs['steps']} Kurvenschritte, **0 Verletzungen** der Monotonie")
-    has(f"k* gleich der Zahl der Organvoxel über d im Strahlplan ohne Grenze in {cs['kstar_eq']} von 30 Phantomen (höchstens diese Zahl in {cs['kstar_le']})")
+    has(f"k* ist gleich der Zahl der Organvoxel über d im Strahlplan ohne Grenze in {cs['kstar_eq']} von 30 Phantomen und kleiner in {cs['kstar_le'] - cs['kstar_eq']}; in den übrigen {30 - cs['kstar_le']} liegt schon ohne Grenze kein Organvoxel über d")
+    assert sum(c["ex_free"] == 0 for c in D.curves()["curves"]) == 30 - cs["kstar_le"]
     has(f"strenge Höchstdosis unzulässig in {cs['strict_infeasible']} von 30")
 
 
